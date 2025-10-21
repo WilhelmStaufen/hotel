@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о должности</title>
+</head>
+<body>
+<h1>Информация о должности</h1>
+
+<p th:text="${position.getTitle() + ', код должности: ' + position.getId()}">VALUE</p>
+
+<a th:href="@{/position/{id}/edit(id=${position.getId()})}">Редактировать</a>
+
+<form th:method="DELETE" th:action="@{/position/{id}(id=${position.getId()})}">
+    <input type="submit" value="Удалить"/>
+</form>
+
+<br/>
+<a href="/position">← Назад к списку должностей</a>
+</body>
+</html>

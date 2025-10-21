@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">  <!-- исправил lang на ru -->
+<head>
+    <meta charset="UTF-8">
+    <title>Должности</title>
+</head>
+<body>
+<h1>Список должностей</h1>
+
+<div th:each="position : ${positions}">
+    <a th:href="@{/position/{id}(id=${position.getId()})}"
+    th:text="${position.getTitle()}">Должность</a>
+</div>
+
+<br/>
+<hr/>
+<a href="/position/new">Добавить должность</a>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать номер</title>
+</head>
+<body>
+<h1>Редактировать номер</h1>
+
+<form th:method="PATCH" th:action="@{/room/{id}(id=${room.getId()})}" th:object="${room}">
+    <label for="hotelId">ID отеля:</label>
+    <input type="number" th:field="*{hotelId}" id="hotelId" min="1" required/>
+    <br/><br/>
+
+    <label for="number">Номер комнаты:</label>
+    <input type="text" th:field="*{number}" id="number" required/>
+    <br/><br/>
+
+    <label for="description">Описание номера:</label><br/>
+    <textarea th:field="*{description}" id="description" rows="4" cols="50"></textarea>
+    <br/><br/>
+
+    <label for="seats">Количество мест:</label>
+    <input type="number" th:field="*{seats}" id="seats" min="1" max="10" required/>
+    <br/><br/>
+
+    <label for="pricePerDay">Цена за сутки (₽):</label>
+    <input type="number" th:field="*{pricePerDay}" id="pricePerDay" min="0" step="0.01" required/>
+    <br/><br/>
+
+    <label>
+        <input type="checkbox" th:field="*{underRepair}"/> На ремонте
+    </label>
+    <br/><br/>
+
+    <input type="submit" value="Обновить номер"/>
+</form>
+
+<br/>
+<a th:href="@{/room/{id}(id=${room.getId()})}">← Назад к информации о номере</a>
+</body>
+</html>

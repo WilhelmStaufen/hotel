@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать отель</title>
+</head>
+<body>
+<h1>Редактировать отель</h1>
+
+<form th:method="PATCH" th:action="@{/hotels/{id}(id=${hotel.getId()})}" th:object="${hotel}">
+    <label for="name">Название отеля: </label>
+    <input type="text" th:field="*{name}" id="name"/>
+    <br/>
+
+    <label for="inn">ИНН: </label>
+    <input type="text" th:field="*{inn}" id="inn"/>
+    <br/>
+
+    <label for="address">Адрес: </label>
+    <input type="text" th:field="*{address}" id="address"/>
+    <br/>
+
+    <label for="director">Директор: </label>
+    <input type="text" th:field="*{director}" id="director"/>
+    <br/>
+
+    <input type="submit" value="Обновить!"/>
+</form>
+
+<br/>
+<a th:href="@{/hotels/{id}(id=${hotel.getId()})}">Назад к информации об отеле</a>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация об отеле</title>
+</head>
+<body>
+<h1>Информация об отеле</h1>
+
+
+<p th:text="${hotel.getName() + ', ИНН: ' + hotel.getInn()}">VALUE</p>
+<p th:text="${'Адрес: ' + hotel.getAddress()}">VALUE</p>
+<p th:text="${'ID: ' + hotel.getId()}">VALUE</p>
+<p th:text="${'Директор: ' + hotel.getDirector()}">VALUE</p>
+
+<a th:href="@{/hotels/{id}/edit(id=${hotel.getId()})}">Редактировать</a>
+
+<form th:method="DELETE" th:action="@{/hotels/{id}(id=${hotel.getId()})}">
+    <input type="submit" value="Удалить"/>
+</form>
+
+<br/>
+<a href="/hotels">← Назад к списку отелей</a>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать гостя</title>
+</head>
+<body>
+<h1>Редактировать гостя</h1>
+
+<form th:method="PATCH" th:action="@{/quest/{id}(id=${quest.getId()})}" th:object="${quest}">
+    <label for="fullName">ФИО гостя: </label>
+    <input type="text" th:field="*{fullName}" id="fullName"/>
+    <br/>
+    <label for="passportData">Данные паспорта: </label>
+    <input type="text" th:field="*{passportData}" id="passportData"/>
+    <br/>
+    <label for="phone">Контакт гостя: </label>
+    <input type="text" th:field="*{phone}" id="phone"/>
+    <br/>
+    <input type="submit" value="Обновить!"/>
+</form>
+
+<br/>
+<a th:href="@{/quest/{id}(id=${quest.getId()})}">Назад к информации о гостях</a>
+</body>
+</html>

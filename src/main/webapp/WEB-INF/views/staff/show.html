@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о сотруднике</title>
+</head>
+<body>
+<h1>Информация о сотруднике</h1>
+
+<p><strong>ID:</strong> <span th:text="${staff.getId()}">-</span></p>
+<p><strong>ФИО:</strong> <span th:text="${staff.getFullName()}">-</span></p>
+<p><strong>ИНН:</strong> <span th:text="${staff.getInn()}">-</span></p>
+<p><strong>ID отеля:</strong> <span th:text="${staff.getHotelId()}">-</span></p>
+<p><strong>ID должности:</strong> <span th:text="${staff.getPositionId()}">-</span></p>
+
+<br/>
+<a th:href="@{/staff/{id}/edit(id=${staff.getId()})}">Редактировать</a>
+
+<form th:method="DELETE" th:action="@{/staff/{id}(id=${staff.getId()})}" style="display: inline; margin-left: 10px;">
+    <input type="submit" value="Удалить"/>
+</form>
+
+<br/><br/>
+<a href="/staff">← Назад к списку сотрудников</a>
+</body>
+</html>

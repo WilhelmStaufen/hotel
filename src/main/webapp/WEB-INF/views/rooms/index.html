@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Номера</title>
+</head>
+<body>
+<h1>Список номеров</h1>
+
+<div th:each="room : ${rooms}">
+    <a th:href="@{/room/{id}(id=${room.getId()})}"
+       th:text="${'Номер ' + room.getNumber() + ' (Отель ID: ' + room.getHotelId() + ')'}">Номер</a>
+</div>
+
+<br/>
+<hr/>
+<a href="/room/new">Добавить номер</a>
+</body>
+</html>

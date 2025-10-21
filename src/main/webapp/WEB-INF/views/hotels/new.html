@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить отель</title>
+</head>
+<body>
+<h1>Добавить новый отель</h1>
+
+<form th:method="POST" th:action="@{/hotels}" th:object="${hotel}">
+    <label for="name">Название отеля: </label>
+    <input type="text" th:field="*{name}" id="name"/>
+    <br/>
+
+    <label for="inn">ИНН: </label>
+    <input type="text" th:field="*{inn}" id="inn"/>
+    <br/>
+
+    <label for="address">Адрес: </label>
+    <input type="text" th:field="*{address}" id="address"/>
+    <br/>
+
+    <label for="director">Директор: </label>
+    <input type="text" th:field="*{director}" id="director"/>
+    <br/>
+
+    <input type="submit" value="Создать!"/>
+</form>
+</body>
+</html>

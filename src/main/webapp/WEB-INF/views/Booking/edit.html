@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать бронирование</title>
+</head>
+<body>
+<h1>Редактировать бронирование</h1>
+
+<form th:method="PATCH" th:action="@{/booking/{id}(id=${booking.getId()})}" th:object="${booking}">
+    <label for="roomId">ID номера:</label>
+    <input type="number" th:field="*{roomId}" id="roomId" min="1" required/>
+    <br/><br/>
+
+    <label for="guestId">ID гостя:</label>
+    <input type="number" th:field="*{guestId}" id="guestId" min="1" required/>
+    <br/><br/>
+
+    <label for="checkInDate">Дата заезда:</label>
+    <input type="date" th:field="*{checkInDate}" id="checkInDate" required/>
+    <br/><br/>
+
+    <label for="checkOutDate">Дата выезда:</label>
+    <input type="date" th:field="*{checkOutDate}" id="checkOutDate" required/>
+    <br/><br/>
+
+    <label for="advance">Аванс (₽):</label>
+    <input type="number" th:field="*{advance}" id="advance" min="0" step="0.01"/>
+    <br/><br/>
+
+    <input type="submit" value="Обновить бронирование"/>
+</form>
+
+<br/>
+<a th:href="@{/booking/{id}(id=${booking.getId()})}">← Назад к информации о бронировании</a>
+</body>
+</html>

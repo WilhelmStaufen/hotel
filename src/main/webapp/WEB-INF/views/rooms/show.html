@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о номере</title>
+</head>
+<body>
+<h1>Информация о номере</h1>
+
+<p><strong>ID номера:</strong> <span th:text="${room.getId()}">-</span></p>
+<p><strong>Номер комнаты:</strong> <span th:text="${room.getNumber()}">-</span></p>
+<p><strong>Описание:</strong> <span th:text="${room.getDescription()}">-</span></p>
+<p><strong>Количество мест:</strong> <span th:text="${room.getSeats()}">-</span></p>
+<p><strong>Цена за сутки:</strong> <span th:text="${'₽' + room.getPricePerDay()}">-</span></p>
+<p><strong>Статус:</strong>
+    <span th:if="${room.isUnderRepair()}" style="color: red;">На ремонте</span>
+    <span th:unless="${room.isUnderRepair()}" style="color: green;">Доступен</span>
+</p>
+<p><strong>ID отеля:</strong> <span th:text="${room.getHotelId()}">-</span></p>
+
+<br/>
+<a th:href="@{/room/{id}/edit(id=${room.getId()})}">Редактировать</a>
+
+<form th:method="DELETE" th:action="@{/room/{id}(id=${room.getId()})}" style="display: inline; margin-left: 10px;">
+    <input type="submit" value="Удалить" onclick="return confirm('Вы уверены, что хотите удалить этот номер?')"/>
+</form>
+
+<br/><br/>
+<a href="/room">← Назад к списку номеров</a>
+</body>
+</html>

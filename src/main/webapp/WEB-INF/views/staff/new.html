@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить сотрудника</title>
+</head>
+<body>
+<h1>Добавить нового сотрудника</h1>
+
+<form th:method="POST" th:action="@{/staff}" th:object="${staff}">
+    <label for="fullName">ФИО сотрудника:</label>
+    <input type="text" th:field="*{fullName}" id="fullName" required/>
+    <br/><br/>
+
+    <label for="inn">ИНН:</label>
+    <input type="text" th:field="*{inn}" id="inn" required/>
+    <br/><br/>
+
+    <label for="hotelId">ID отеля:</label>
+    <input type="number" th:field="*{hotelId}" id="hotelId" min="1" required/>
+    <br/><br/>
+
+    <label for="positionId">ID должности:</label>
+    <input type="number" th:field="*{positionId}" id="positionId" min="1" required/>
+    <br/><br/>
+
+    <input type="submit" value="Создать сотрудника"/>
+</form>
+</body>
+</html>

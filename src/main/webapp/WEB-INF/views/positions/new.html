@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить должность</title>
+</head>
+<body>
+<h1>Добавить новую должность</h1>
+
+<form th:method="POST" th:action="@{/position}" th:object="${position}">
+    <label for="title">Название должности: </label>
+    <input type="text" th:field="*{title}" id="title"/>
+    <br/>
+    <input type="submit" value="Создать!"/>
+</form>
+</body>
+</html>

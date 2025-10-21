@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">  <!-- исправил lang на ru -->
+<head>
+    <meta charset="UTF-8">
+    <title>Гости</title>
+</head>
+<body>
+<h1>Список гостей</h1>
+
+<div th:each="quest : ${quests}">
+    <a th:href="@{/quest/{id}(id=${quest.getId()})}"
+       th:text="${quest.getFullName()}">ФИО</a>
+</div>
+
+<br/>
+<hr/>
+<a href="/quest/new">Добавить гостя</a>
+</body>
+</html>

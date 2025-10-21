@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о бронировании</title>
+</head>
+<body>
+<h1>Информация о бронировании</h1>
+
+<p><strong>ID бронирования:</strong> <span th:text="${booking.getId()}">-</span></p>
+<p><strong>ID номера:</strong> <span th:text="${booking.getRoomId()}">-</span></p>
+<p><strong>ID гостя:</strong> <span th:text="${booking.getGuestId()}">-</span></p>
+<p><strong>Дата заезда:</strong> <span th:text="${booking.getCheckInDate()}">-</span></p>
+<p><strong>Дата выезда:</strong> <span th:text="${booking.getCheckOutDate()}">-</span></p>
+<p><strong>Аванс:</strong> <span th:text="${'₽' + booking.getAdvance()}">-</span></p>
+
+<br/>
+<a th:href="@{/booking/{id}/edit(id=${booking.getId()})}">Редактировать</a>
+
+<form th:method="DELETE" th:action="@{/booking/{id}(id=${booking.getId()})}" style="display: inline; margin-left: 10px;">
+    <input type="submit" value="Удалить"/>
+</form>
+
+<br/><br/>
+<a href="/booking">← Назад к списку бронирований</a>
+</body>
+</html>

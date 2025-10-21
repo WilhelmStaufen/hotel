@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Персонал</title>
+</head>
+<body>
+<h1>Список сотрудников</h1>
+
+<div th:each="employee : ${staff}">
+    <a th:href="@{/staff/{id}(id=${employee.getId()})}"
+       th:text="${employee.getFullName() + ' (ИНН: ' + employee.getInn() + ')'}">Сотрудник</a>
+</div>
+
+<br/>
+<hr/>
+<a href="/staff/new">Добавить сотрудника</a>
+</body>
+</html>

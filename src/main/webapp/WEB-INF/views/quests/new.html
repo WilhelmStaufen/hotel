@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить гостя</title>
+</head>
+<body>
+<h1>Добавить нового гостя</h1>
+
+<form th:method="POST" th:action="@{/quest}" th:object="${quest}">
+    <label for="fullName">ФИО гостя: </label>
+    <input type="text" th:field="*{fullName}" id="fullName"/>
+    <br/>
+    <label for="passportData">Данные паспорта: </label>
+    <input type="text" th:field="*{passportData}" id="passportData"/>
+    <br/>
+    <label for="phone">Контакт гостя: </label>
+    <input type="text" th:field="*{phone}" id="phone"/>
+    <br/>
+    <input type="submit" value="создать!"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика бронирований</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .summary {
+            background-color: #e8f4fd;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h1>Отчет: Статистика бронирований</h1>
+
+<!-- Форма для выбора периода -->
+<form method="GET" action="/reports/booking-stats">
+    <label for="startDate">Начальная дата:</label>
+    <input type="date" id="startDate" name="startDate"
+           th:value="${startDate}" required>
+
+    <label for="endDate" style="margin-left: 10px;">Конечная дата:</label>
+    <input type="date" id="endDate" name="endDate"
+           th:value="${endDate}" required>
+
+    <button type="submit" style="margin-left: 10px;">Показать статистику</button>
+</form>
+
+<!-- Результаты -->
+<div th:if="${startDate != null and endDate != null}">
+    <h2>Статистика бронирований с <span th:text="${startDate}"></span> по <span th:text="${endDate}"></span></h2>
+
+    <div th:if="${statistics != null and !statistics.empty}">
+        <table>
+            <thead>
+            <tr>
+                <th>Год</th>
+                <th>Месяц</th>
+                <th>Количество бронирований</th>
+                <th>Общий аванс</th>
+                <th>Средний аванс</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="stat : ${statistics}">
+                <td th:text="${stat.year}"></td>
+                <td th:text="${stat.month}"></td>
+                <td th:text="${stat.booking_count}"></td>
+                <td th:text="${'₽' + #numbers.formatDecimal(stat.total_advance, 1, 2)}"></td>
+                <td th:text="${'₽' + #numbers.formatDecimal(stat.average_advance, 1, 2)}"></td>
+            </tr>
+            <!-- Итоговая строка -->
+            <tr class="summary">
+                <td colspan="2">Итого:</td>
+                <td th:text="${#aggregates.sum(statistics.![booking_count])}"></td>
+                <td th:text="${'₽' + #numbers.formatDecimal(#aggregates.sum(statistics.![total_advance]), 1, 2)}"></td>
+                <td th:text="${'₽' + #numbers.formatDecimal(#aggregates.avg(statistics.![average_advance]), 1, 2)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${statistics != null and statistics.empty}">
+        <p>За выбранный период бронирований не найдено.</p>
+    </div>
+</div>
+
+<br/>
+<a href="/reports">← Назад к отчетам</a>
+</body>
+</html>

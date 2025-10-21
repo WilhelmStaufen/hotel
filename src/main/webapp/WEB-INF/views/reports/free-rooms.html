@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Свободные номера</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+<h1>Отчет: Свободные номера</h1>
+
+<!-- Форма для выбора даты -->
+<form method="GET" action="/reports/free-rooms">
+    <label for="date">Выберите дату:</label>
+    <input type="date" id="date" name="date"
+           th:value="${selectedDate}" required>
+    <button type="submit">Показать свободные номера</button>
+</form>
+
+<!-- Результаты поиска -->
+<div th:if="${selectedDate}">
+    <h2>Свободные номера на <span th:text="${selectedDate}"></span></h2>
+
+    <div th:if="${freeRooms != null and !freeRooms.empty}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Номер</th>
+                <th>Описание</th>
+                <th>Мест</th>
+                <th>Цена за сутки</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="room : ${freeRooms}">
+                <td th:text="${room.id}"></td>
+                <td th:text="${room.number}"></td>
+                <td th:text="${room.description}"></td>
+                <td th:text="${room.seats}"></td>
+                <td th:text="${'₽' + room.pricePerDay}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${freeRooms != null and freeRooms.empty}">
+        <p>На выбранную дату нет свободных номеров.</p>
+    </div>
+</div>
+
+<br/>
+<a href="/">← На главную</a>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Бронирования</title>
+</head>
+<body>
+<h1>Список бронирований</h1>
+
+<div th:if="${bookings.empty}">
+  <p>Нет ни одного бронирования</p>
+</div>
+
+<div th:each="booking : ${bookings}">
+  <a th:href="@{/booking/{id}(id=${booking.id})}">
+    Бронирование #<span th:text="${booking.id}"></span> -
+    Комната <span th:text="${booking.roomId}"></span>,
+    Гость <span th:text="${booking.guestId}"></span>
+    (<span th:text="${booking.checkInDate}"></span> → <span th:text="${booking.checkOutDate}"></span>)
+  </a>
+</div>
+
+<br/>
+<hr/>
+<a href="/booking/new">Добавить бронирование</a>
+
+<br/><br/>
+<a href="/">← На главную</a>
+</body>
+</html>

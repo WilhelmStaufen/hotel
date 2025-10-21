@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о гостях</title>
+</head>
+<body>
+<h1>Информация о госте</h1>
+
+<p th:text="${quest.getFullName() + ', код гостя: ' + quest.getId()}">VALUE</p>
+<p th:text="${'Паспорт: ' + quest.getPassportData()}">VALUE</p>
+<p th:text="${'Номер телефона: ' + quest.getPhone()}">VALUE</p>
+
+<a th:href="@{/quest/{id}/edit(id=${quest.getId()})}">Редактировать</a>
+
+<form th:method="DELETE" th:action="@{/quest/{id}(id=${quest.getId()})}">
+    <input type="submit" value="Удалить"/>
+</form>
+
+<br/>
+<a href="/quest">← Назад к списку гостей</a>
+</body>
+</html>
